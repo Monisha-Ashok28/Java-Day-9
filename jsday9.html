@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Day 9</title>
+</head>
+<body>
+    
+    Task 1
+    <button id="myButton">Click me to change the text</button>
+    <br><br><hr>
+    <script>
+        let myButton = document.getElementById("myButton");
+        myButton.addEventListener("click", function(){
+            this.textContent = "Hey, you clicked me!";
+        });
+    </script>
+
+    Task 2
+    <button id="alert">Alert Button</button>
+    <br><br><hr>
+
+    <script>
+        function AlertMessage(){
+           alert("Hello! This is an Alert Message"); 
+       }
+        let button1=document.getElementById("alert");
+        button1.addEventListener("mouseenter", AlertMessage);
+    </script>
+
+    Task 3
+    <h2>Type something and press "Enter":</h2>
+    <input type="text" id="myInput" onkeydown="if(event.key==='Enter'){alert('Enter was pressed! Value: '+this.value); this.value='';}">
+    <br><br><hr>
+    <script>
+        if(event.key==='Enter'){
+            alert('Enter was pressed! Value: '+this.value); 
+            this.value='';
+        }
+    </script>
+
+    Task 4
+    <h2>Click the buttons to change the page background color:</h2>
+    <button onclick="changeBackground('lightblue')">Light Blue</button>
+    <button onclick="changeBackground('lightgreen')">Light Green</button>
+    <br><br><hr>
+
+    <script>
+        function changeBackground(color) {
+            document.body.style.backgroundColor = color;
+        }
+    </script>
+
+    Task 5
+    <form>
+        <input type="text" id="username" class="visually-hidden" autocomplete="username">
+    <input type="password" id="passwordInput" placeholder="enter a password" autocomplete="new-password">
+    <button onclick="toggleSimple()">Toggle Visibility</button>
+    </form>
+    <br><br><hr>
+    <script>
+       function toggleSimple(){
+        const inputElement = document.getElementById('passwordInput');
+        if(inputElement.type === 'password'){
+            inputElement.type = 'text';
+        } else {
+            inputElement.type = 'password';
+        }
+       }
+    </script>
+       
+    Task 6
+    <div class="coordinates-box">
+        <p>X Coordinate: <strong id="x-coord">0</strong></p>
+        <p>Y Coordinate: <strong id="y-coord">0</strong></p>
+    </div>
+    <br><br><hr>
+    <script>
+        const xCoordElement = document.getElementById('x-coord');
+        const yCoordElement = document.getElementById('y-coord');
+        document.addEventListener('mousemove', function(event) {
+            const x = event.clientX;
+            const y = event.clientY;
+            xCoordElement.textContent = x;
+            yCoordElement.textContent = y;
+        });
+    </script>
+
+    Task 7
+    <form id="myForm" action="/submit-page">
+        <input type="text" placeholder="Type something">
+        <button type="submit">Submit </button>
+    </form>
+     <p id="outputMessage">Form submission status: Waiting...</p>
+     <br><br><hr>
+    <script>
+
+        const form = document.getElementById('myForm');
+        const output = document.getElementById('outputMessage');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            console.log("Default form submission prevented!");
+            output.textContent = "Form submission prevented!";
+        });
+    </script>
+
+    Task 8
+    <button id="clickButton">Click Me!</button>
+    <p>Button has been clicked: <strong id="countDisplay">0</strong> times.</p>
+    <br><br><hr>
+    <script>
+        let clickCount = 0;
+        const button = document.getElementById('clickButton');
+        const display = document.getElementById('countDisplay');
+        button.addEventListener('click', function() {
+            clickCount++;
+            display.textContent = clickCount;
+            console.log("Button clicked. Current count: " + clickCount);
+        });
+    </script>
+
+    Task 9
+    <h3>Click the button below</h3>
+    <button id="disappearButton">Click me to disappear!</button>
+    <br><br><hr>
+    <script>
+        const button2 = document.getElementById('disappearButton');
+        button2.addEventListener('click', function() {
+            button2.style.display = 'none';
+            const message = document.createElement('p');
+            message.textContent = "The button has disappeared!";
+            document.body.appendChild(message);
+        });
+    </script>
+
+    Task 10
+    <button id="toggleButton">Click to Toggle the Box Below</button>
+    <div id="targetElement" class="hidden-element">
+        This box is now visible! Click the button again to hide it.
+    </div>
+    <br><br><hr>
+    <script>
+        const toggleButton = document.getElementById('toggleButton');
+        const targetElement = document.getElementById('targetElement');
+        toggleButton.addEventListener('click', function() {
+            targetElement.classList.toggle('visible-element');
+            if (targetElement.classList.contains('visible-element')) {
+                toggleButton.textContent = 'Click to Hide the Box';
+            } else {
+                toggleButton.textContent = 'Click to Show the Box';
+            }
+        });
+    </script>
+
+    Task 11
+    <h2>Click the button to play a sound:</h2>
+    <button id="soundButton">Play Sound</button>
+    <br><br><hr>
+    <script>
+        const button3 = document.getElementById('soundButton');
+        const audio = new Audio('iphone.mp3');
+        button3.addEventListener('click', function() {
+            audio.play();
+        });
+    </script>
+
+    Task 12
+    <div id="loader"></div>
+    <div class="content" id="pageContent">
+        <h1>Welcome!</h1>
+        <p>The page has fully loaded, and the loader is now gone.</p>
+        <img src="images.png" alt="A large image to simulate loading time">
+    </div>
+    <br><br><hr>
+    <script>
+        function myFunction() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('pageContent').style.display = 'block';
+        }
+    </script>
+    
+    Task 13
+     <h2>Click the button to change the image</h2>
+     <img id="myImage" src="puppy.jpg" alt="image" style="width:100px;">
+     <br>
+     <button onclick="changeImage()">Toggle</button>
+     <br><br><hr>
+     <script>
+        const imageOffUrl = "apple.jpg";
+        const imageOnUrl = "puppy.jpg";
+        function changeImage() {
+            const imageElement = document.getElementById('myImage');
+            if (imageElement.src === imageOffUrl) {
+                imageElement.src = imageOnUrl;
+                imageElement.alt = "Image Changed";
+            }else{
+                imageElement.src = imageOffUrl;
+                imageElement.alt = "Image not Changed";
+            }
+        }
+
+    </script>
+
+    Task 14
+    <h2>Double-click the button below:</h2>
+    <button id="Button">double click</button>
+    
+    <br><br><hr>
+    <script>
+        const button4 = document.getElementById('Button')
+        button4.addEventListener('dblclick', function() {
+            document.body.style.backgroundColor = 'yellow';
+        });
+    </script>
+    
+    Task 15
+    <h2>Type here and press "Enter":</h2>
+    <input type="text" id="myInput" onkeydown="if(event.key==='Enter'){alert('Enter was pressed! Value: '+this.value); this.value='';}">
+    <p>Status: <strong id="statusOutput">Waiting for input...</strong></p>
+     <br><br><hr>
+    <script>
+        if(event.key==='Enter'){
+            alert('Enter was pressed! Value: '+this.value); 
+            this.value='';
+        }
+    </script>
+
+     Task 16
+    <textarea id="hoverBox">Hover me</textarea>
+    <p id="messageArea">Status: Waiting..</p>
+    <br><br><hr>
+    <script>
+        const hoverBox = document.getElementById('hoverBox');
+        const messageArea = document.getElementById('messageArea');
+        hoverBox.addEventListener('mouseenter', function() {
+            messageArea.textContent = "Status: Mouse is INSIDE the box.";
+            messageArea.style.color = 'green';
+        });
+         hoverBox.addEventListener('mouseleave', function() {
+            messageArea.textContent = "Status: Mouse has LEFT the box.";
+            messageArea.style.color = 'red';
+        });
+    </script>
+
+    Task 18
+    <h3>Right-click anywhere on this page</h3>
+    <br><br><hr>
+    <script>
+        document.addEventListener('contextmenu', function(event) {
+            event.preventDefault();
+            alert("You right-clicked on the page!");
+        });
+    </script>
+
+    Task 19
+    <form id="myForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="message"></div>
+    <br><br><hr>
+    <script>
+        const form1 = document.getElementById('myForm');
+        const messageDiv = document.getElementById('message');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            console.log("Form submission prevented.");
+        });
+    </script>
+
+    Task 20
+    <h2>Email Validation on Blur</h2>
+    <input type="text" id="emailInput" placeholder="Enter email">
+    <p>Border turns green if valid email format, red if not.</p>
+    <br><br><hr>
+    <script>
+        const input1 = document.getElementById('emailInput');
+        input1.addEventListener('blur', () => {
+            if (input1.value.includes('@') && input1.value.length > 3) {
+                input1.style.borderColor = 'green';
+            } else {
+                input1.style.borderColor = 'red';
+            }
+        });
+    </script>
+
+
+
+
+</body>
+</html>
